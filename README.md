@@ -2,7 +2,6 @@
 
 Modulo para alternar o estado global "Sensors off" pelo botao de Acao do KernelSU ou Magisk.
 
-ZIP pronto para flash neste repositorio: `TurnOffSensorsV2.zip`.
 
 ## Como funciona
 
