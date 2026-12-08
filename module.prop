@@ -1,4 +1,6 @@
-id=TurnOffSensors
-name=Turn Off Sensors
+id=TurnOffSensorsV2
+name=Turn Off Sensors V2
+version=1.2
+versionCode=3
 author=WhoFoss
-description=Ativa/desativa o sensor_privacy (câmera e microfone) via botão de Ação no KernelSU. Detecta automaticamente o código de serviço conforme a versão do Android (10 a 16).
+description=Alterna Sensors Off lendo o estado real do sensor_privacy. Requer root via KernelSU ou Magisk.

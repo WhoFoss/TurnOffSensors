@@ -1,33 +1,36 @@
 #!/sbin/sh
 
-#################
-# Initialization
-#################
-
 umask 022
-
-# echo before loading util_functions
-ui_print() { echo "$1"; }
-
-require_new_magisk() {
-  ui_print "*******************************"
-  ui_print " Please install Magisk v20.4+! "
-  ui_print "*******************************"
-  exit 1
-}
-
-#########################
-# Load util_functions.sh
-#########################
 
 OUTFD=$2
 ZIPFILE=$3
 
-mount /data 2>/dev/null
+ui_print() {
+  echo "ui_print $1"
+  echo "ui_print"
+}
 
-[ -f /data/adb/magisk/util_functions.sh ] || require_new_magisk
-. /data/adb/magisk/util_functions.sh
-[ $MAGISK_VER_CODE -lt 20400 ] && require_new_magisk
+abort() {
+  ui_print "$1"
+  exit 1
+}
 
-install_module
+mount /data 2>/dev/null || true
+
+[ -d /data/adb ] || abort "/data/adb nao encontrado"
+
+MODPATH=/data/adb/modules/TurnOffSensorsV2
+
+ui_print "Instalando TurnOffSensorsV2"
+rm -rf "$MODPATH"
+mkdir -p "$MODPATH/META-INF/com/google/android" || abort "Falha ao criar diretorio do modulo"
+
+unzip -o "$ZIPFILE" module.prop -d "$MODPATH" >/dev/null 2>&1 || abort "Falha ao extrair module.prop"
+unzip -o "$ZIPFILE" action.sh -d "$MODPATH" >/dev/null 2>&1 || abort "Falha ao extrair action.sh"
+unzip -o "$ZIPFILE" README.md -d "$MODPATH" >/dev/null 2>&1 || abort "Falha ao extrair README.md"
+
+chmod 0755 "$MODPATH/action.sh" || abort "Falha ao definir permissao de action.sh"
+chmod 0644 "$MODPATH/module.prop" "$MODPATH/README.md"
+
+ui_print "Concluido. Reinicie e use o botao de Acao no KernelSU."
 exit 0
